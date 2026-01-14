@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalculator</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Quicksand:wght@300..700&family=Smooch+Sans:wght@100..900&family=Space+Grotesk:wght@300..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+
+<body style="padding-top: 70px;">
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top" style="background-color: rgba(255, 255, 255, 0.641); backdrop-filter: blur(10px);">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Kalculator</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link home-link" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link features-link" href="#">Features</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link pricing-link" href="#">Pricing</a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- calculator section -->
+    <section class="py-5 bg-light ">
+        <div class="container">
+            <h2 class="text-center mb-4">Interest Calculator</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                  
+                    <div class="card  shadow p-3 mb-5 bg-white rounded">
+                        <div class="card-body">
+                              <div class="row mb-3 justify-content-center">
+                        <div class="col-auto">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="interestType" id="simple" value="simple" checked>
+                                <label class="form-check-label" for="simple">Simple Interest</label>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="interestType" id="compound" value="compound">
+                                <label class="form-check-label" for="compound">Compound Interest</label>
+                            </div>
+                        </div>
+                    </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="principal" class="form-label">Principal Amount (₹)</label>
+                                        <input type="number" class="form-control" id="principal" value="10000" min="0" step="0.01">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="rate" class="form-label">Annual Rate (%)</label>
+                                        <input type="number" class="form-control" id="rate" value="10" min="0" step="0.01">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Period Unit</label><br>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="periodUnit" id="years" value="years">
+                                            <label class="form-check-label" for="years">&nbsp;Years</label>
+                                            <input type="number" class="form-control d-inline-block ms-2" id="time-years" value="1" min="0" step="0.01" style="width: 100px;">
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="periodUnit" id="months" value="months" checked>
+                                            <label class="form-check-label" for="months">&nbsp;Months</label>
+                                            <input type="number" class="form-control d-inline-block ms-2" id="time-months" value="1" min="0" step="0.01" style="width: 100px;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 position-relative">
+                                    <div class="mb-3">
+                                        <label class="form-label">Interest Earned</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="text" class="form-control bg-light" id="interest" value="0" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Principal Amount</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="text" class="form-control bg-light" id="principalAmount" value="0" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Total Value</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="text" class="form-control bg-light" id="total" value="0" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="position-absolute bottom-0 end-0 p-3">
+                                        <button class="btn btn-primary btn-sm" onclick="printCalculator()">Print Statement</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Modal -->
+    <div class="modal fade" id="homeModal" tabindex="-1" aria-labelledby="homeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-positioned">
+            <div class="modal-content mega-content">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>About Us</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-building"></i> Company History</li>
+                            <li><i class="bi bi-people"></i> Our Team</li>
+                            <li><i class="bi bi-award"></i> Achievements</li>
+                            <li><i class="bi bi-geo-alt"></i> Locations</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Our Mission</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-heart"></i> Core Values</li>
+                            <li><i class="bi bi-target"></i> Business Goals</li>
+                            <li><i class="bi bi-lightbulb"></i> Innovation</li>
+                            <li><i class="bi bi-hand-thumbs-up"></i> Customer Focus</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Get Started</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-box-arrow-right"></i> Sign Up</li>
+                            <li><i class="bi bi-play-circle"></i> Watch Demo</li>
+                            <li><i class="bi bi-chat-dots"></i> Contact Support</li>
+                            <li><i class="bi bi-book"></i> Documentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Modal -->
+    <div class="modal fade" id="featuresModal" tabindex="-1" aria-labelledby="featuresModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-positioned">
+            <div class="modal-content mega-content">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Individual Products</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-file-earmark-ruled"></i> GST</li>
+                            <li><i class="bi bi-person-lines-fill"></i> Vendor Payable</li>
+                            <li><i class="bi bi-graph-down"></i> Max TC</li>
+                            <li><i class="bi bi-envelope-paper"></i> E & E Billing</li>
+                            <li><i class="bi bi-calculator"></i> TDS</li>
+                            <li><i class="bi bi-pie-chart"></i> Finance</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Consumer Products</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-person-check"></i> Self Billing</li>
+                            <li><i class="bi bi-speedometer"></i> Express Billing</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Product Suites</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-cloud"></i> Clear Cloud</li>
+                            <li><i class="bi bi-diagram-3"></i> Clear Supply Chain</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div class="modal fade" id="pricingModal" tabindex="-1" aria-labelledby="pricingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-positioned">
+            <div class="modal-content mega-content">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Basic Plan</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-star"></i> $10/month</li>
+                            <li><i class="bi bi-check"></i> Basic Calculator</li>
+                            <li><i class="bi bi-check"></i> Simple Reports</li>
+                            <li><i class="bi bi-check"></i> Email Support</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Pro Plan</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-stars"></i> $50/month</li>
+                            <li><i class="bi bi-check-all"></i> Advanced Tools</li>
+                            <li><i class="bi bi-check-all"></i> Custom Analytics</li>
+                            <li><i class="bi bi-check-all"></i> Priority Support</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Enterprise</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-building-gear"></i> Custom Pricing</li>
+                            <li><i class="bi bi-infinity"></i> Full Suite</li>
+                            <li><i class="bi bi-check-all"></i> API Access</li>
+                            <li><i class="bi bi-check-all"></i> Dedicated Manager</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- footer -->
+ <footer class="bg-body-tertiary text-center text-white text-lg-start">
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color:#0d6efd;">
+    © 2025 Copyright:
+    <a class="decoration-none text-white " href="" >Kalculator</a>
+  </div>
+  <!-- Copyright -->
+</footer>
+</body>
+
+</html>
